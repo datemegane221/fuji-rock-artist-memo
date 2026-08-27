@@ -4,6 +4,7 @@ import { loadCurrentUser, saveCurrentUser } from "./currentUser.js";
 import ProfilePickerScreen from "./ProfilePickerScreen.jsx";
 import ArtistListScreen from "./ArtistListScreen.jsx";
 import ArtistDetailScreen from "./ArtistDetailScreen.jsx";
+import CalorieMergeGame from "./game/CalorieMergeGame.jsx";
 
 export default function App() {
   const [currentUser, setCurrentUser] = useState(() => loadCurrentUser());
@@ -105,6 +106,10 @@ export default function App() {
     return <ProfilePickerScreen onSelect={selectCurrentUser} />;
   }
 
+  if (view.screen === "game") {
+    return <CalorieMergeGame onBack={() => setView({ screen: "list" })} />;
+  }
+
   if (view.screen === "settings") {
     return (
       <ProfilePickerScreen
@@ -182,6 +187,7 @@ export default function App() {
         setView({ screen: "detail", artistId: id, stageSuggestions, autoOpenSightingForm: !!fromFestivalUrl });
       }}
       onOpenSettings={() => setView({ screen: "settings" })}
+      onOpenGame={() => setView({ screen: "game" })}
     />
   );
 }
