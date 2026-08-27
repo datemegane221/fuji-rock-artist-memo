@@ -21,7 +21,7 @@ function latestSighting(sightings) {
 const normalizeName = (s) => (s || "").trim().toLowerCase();
 
 export default function ArtistListScreen({
-  artists, sightings, onOpenArtist, onOpenArtistFromFestivalUrl, onAddArtist, onOpenSettings, onOpenGame, currentUser,
+  artists, sightings, onOpenArtist, onOpenArtistFromFestivalUrl, onAddArtist, onOpenSettings, currentUser,
   registeredByFilter, onChangeRegisteredByFilter,
 }) {
   const [showForm, setShowForm] = useState(false);
@@ -132,15 +132,6 @@ export default function ArtistListScreen({
             気になるアーティストメモ
           </h2>
           <div style={{ display: "flex", gap: 8, alignItems: "center", flexShrink: 0 }}>
-            <button onClick={onOpenGame} title="カロリーマージ 〜二郎の頂〜"
-              style={{
-                width: 34, height: 34, borderRadius: "50%", border: "1px solid rgba(245,243,236,0.4)",
-                background: "rgba(245,243,236,0.15)", color: "#F5F3EC", cursor: "pointer", fontSize: 15,
-                display: "flex", alignItems: "center", justifyContent: "center", padding: 0,
-              }}
-            >
-              🍜
-            </button>
             <button onClick={onOpenSettings} title={currentUser ? `ログイン中: ${currentUser}` : "設定"}
               style={{
                 width: 34, height: 34, borderRadius: "50%", border: "1px solid rgba(245,243,236,0.4)",
